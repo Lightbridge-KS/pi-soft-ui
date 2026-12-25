@@ -9,6 +9,7 @@
 
 ### Changed
 
+- The source is in `src/`, and the plugin has the MIT license.
 - The models show one provider at a time; the search still looks through all of them.
 
 ### Fixed

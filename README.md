@@ -2,6 +2,12 @@
 
 A Pi Roam plugin that gives every composer a softer look and one button for the model and its thinking level.
 
+![The start screen's composer as one rounded card. Above its model button a card shows the thinking level, Medium, on a slider.](assets/thinking-slider.png)
+
+| Favorites | One provider's models |
+| --- | --- |
+| ![The model list at the favorites: a search on top, a rail with a star and two provider logos at the left, two starred models at the right.](assets/models-favorites.png) | ![The model list at OpenAI Codex: its models with their context windows, the default one checked and starred.](assets/models-provider.png) |
+
 ## What it changes
 
 - **The card**: rounded corners, a fainter edge, a solid round Send. The model moves inside, beside Send; in a session the location and the figures stand before it.
@@ -13,9 +19,21 @@ A Pi Roam plugin that gives every composer a softer look and one button for the 
 
 In a narrow session composer the model row stays below the card, as it does when another plugin adds a button beside Send.
 
+## Install
+
+It needs Pi Roam 1.10 or newer. Clone this repository, then add its folder on the Plugins page (**Add plugin**), or in a terminal:
+
+```sh
+pi-roam plugin install <folder of the clone>
+```
+
+Pi loads the plugin from that folder, so keep it there.
+
+The look is written against attributes of Pi Roam's own markup (`data-composer-field` and others). If an update changes them, that part goes back to the built-in look. Turn the plugin off on the Plugins page to undo all of it.
+
 ## Work on it
 
-Edit, then apply on the Plugins page. The checks need Node 26.15.1 or newer:
+The checks need Node 26.15.1 or newer. In the repository's folder:
 
 ```sh
 npm install --ignore-scripts
@@ -24,13 +42,18 @@ npm run check
 npm test
 ```
 
-| File | What |
-| --- | --- |
-| `look.module.css` | the card, Send, the start screen's tray |
-| `card-picker.tsx`, `card-picker.module.css` | the model button, its card and the slider; the blue is `--soft-accent` |
-| `models-view.tsx`, `models-view.module.css` | the card's models: the search, the rail, the rows |
-| `favorites.ts`, `use-favorites.ts`, `server.ts` | the favorites: the stored preference, its use on the page, its declaration on the server |
-| `list-picker.tsx`, `list-picker.module.css` | the model rows in settings |
-| `models.ts`, `model-list.tsx` | grouping and searching the models, the list's state |
+After an edit, press Apply on the Plugins page. After a change to `package.json`, Pi asks for an install: run `npm install --ignore-scripts`, then restart Pi.
 
-The look is written against attributes of Pi Roam's own markup (`data-composer-field` and others). If an update changes them, that part goes back to the built-in look. Turn the plugin off on the Plugins page to undo all of it.
+| In `src/` | What |
+| --- | --- |
+| `web.tsx`, `server.ts` | where Pi starts the plugin: on the page and on the server |
+| `look.module.css` | the look of every composer: the card, Send, the start screen's tray |
+| `card/` | the composer's model button and its card: the slider (`level-view.tsx`), the models (`models-view.tsx`) with their rail and rows; the blue is `--soft-accent` in `card-picker.module.css` |
+| `list/` | the model rows in settings and set-up screens |
+| `models/` | grouping and searching the models, the thinking levels, the state of a searched list |
+| `favorites/` | the favorites: the stored preference and its use on the page |
+| `plugin.ts`, `messages.ts` | the plugin's name and the texts people read |
+
+## License
+
+[MIT](LICENSE)
