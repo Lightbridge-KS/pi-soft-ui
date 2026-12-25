@@ -1,5 +1,5 @@
-// The maker of the plugin's names: each is `kittipos.soft-composer.<short>`.
+// The maker of the plugin's names: each is `kittipos.soft-ui.<short>`.
 
 import { plugin } from "@earendil-works/pi-roam/v1";
 
-export const softComposer = plugin("kittipos.soft-composer");
+export const softUi = plugin("kittipos.soft-ui");

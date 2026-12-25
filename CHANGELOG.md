@@ -10,6 +10,7 @@
 
 ### Changed
 
+- The plugin is now Soft UI, `kittipos.soft-ui`. It was Soft composer, `kittipos.soft-composer`: remove that one, and star your favorite models again.
 - Rounder corners: the card, its buttons, what opens from it, the message bubbles, the button to the newest message, tooltips.
 - The ring and the model stand inside the card at every width.
 - The source is in `src/`, and the plugin has the MIT license.

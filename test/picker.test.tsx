@@ -11,7 +11,7 @@ import { fireEvent, waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { CardPicker } from "../src/card/card-picker.tsx";
 import { Favorites } from "../src/favorites/favorites.ts";
-import softComposerWeb from "../src/web.tsx";
+import softUiWeb from "../src/web.tsx";
 import { FIRST, ROWS } from "./stand-ins.ts";
 
 const pi = ids.workspace("pi");
@@ -38,7 +38,7 @@ beforeEach(async () => {
 			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", things: [] },
 			preferences: [[Favorites, [{ provider: "Gone-id", model: "gone" }]]],
 			builtIns: ["things", "transcript", "mentions", "preferences"],
-			facets: [{ name: "kittipos.soft-composer", facet: softComposerWeb }],
+			facets: [{ name: "kittipos.soft-ui", facet: softUiWeb }],
 			address: `/w/${pi}`,
 		},
 		context,

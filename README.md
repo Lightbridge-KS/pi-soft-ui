@@ -1,12 +1,12 @@
-# Soft composer
+# Soft UI
 
-A Pi Roam plugin that gives every composer a softer look and one button for the model and its thinking level.
+A Pi Roam plugin that makes the page softer, starting with the composer: one rounded card, one ring for the session's figures, one button for the model and its thinking level.
 
-![The start screen's composer as one rounded card. Above its model button a card shows the thinking level, Medium, on a slider.](assets/thinking-slider.png)
+![A conversation with rounded bubbles above the composer. The ring beside the model button opens a card with the context, the cache hit rate, the cost and the session's folder.](assets/session-ring.png)
 
-| Favorites | One provider's models |
-| --- | --- |
-| ![The model list at the favorites: a search on top, a rail with a star and two provider logos at the left, two starred models at the right.](assets/models-favorites.png) | ![The model list at OpenAI Codex: its models with their context windows, the default one checked and starred.](assets/models-provider.png) |
+| Thinking level | Favorites | One provider's models |
+| --- | --- | --- |
+| ![The card above the model button, with the thinking level on a slider.](assets/thinking-slider.png) | ![The model list at the favorites: a search on top, a rail with a star and the providers' logos at the left, three starred models at the right.](assets/models-favorites.png) | ![The model list at Anthropic: its models with their context windows, the current one checked, the default one marked.](assets/models-provider.png) |
 
 ## What it changes
 
@@ -16,7 +16,7 @@ A Pi Roam plugin that gives every composer a softer look and one button for the 
 - **The model button**: opens a card with a slider for the thinking level. The model's name in the card leads to the models.
 - **The models**: a search over all of them, and a rail with your favorites and each model provider. A row shows how much the model reads (its context window) and which model is the default for new sessions. The gear opens the provider's settings. Escape or the arrow goes back to the slider.
 - **Favorites**: press the star on a row, or Alt+Enter in the search for the highlighted model. They are saved per person on the Pi, so they are the same in every browser. The list opens at the favorites when the current model is one of them.
-- **Round corners around it**: the cards and suggestions that open from the composer, the notices above it, the message bubbles, the button to the newest message, and every tooltip in Pi Roam.
+- **Round corners**: the cards and suggestions that open from the composer, the notices above it, the message bubbles, the button to the newest message, and every tooltip in Pi Roam.
 - **Settings and set-up screens**: the model rows work and look as the built-in ones.
 
 When another plugin adds a button beside Send, the ring and the model stay below the card.

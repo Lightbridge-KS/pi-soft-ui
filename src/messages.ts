@@ -1,8 +1,8 @@
 // The texts people read: the picker's names, its levels, what an empty or a searched list says, the session's card.
 
-import { softComposer } from "./plugin.ts";
+import { softUi } from "./plugin.ts";
 
-export const messages = softComposer.messages({
+export const messages = softUi.messages({
 	en: {
 		model: "Model",
 		thinking: "Thinking",

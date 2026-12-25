@@ -8,7 +8,7 @@ import { type PageStandIns, pageStandIns } from "@earendil-works/pi-roam/v1/test
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useState } from "react";
 import { SessionFooter } from "../src/session/session-footer.tsx";
-import softComposerWeb from "../src/web.tsx";
+import softUiWeb from "../src/web.tsx";
 
 const pi = ids.workspace("pi");
 
@@ -81,7 +81,7 @@ beforeEach(async () => {
 		{
 			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", things: [] },
 			builtIns: ["things", "transcript", "mentions", "preferences"],
-			facets: [{ name: "kittipos.soft-composer", facet: softComposerWeb }],
+			facets: [{ name: "kittipos.soft-ui", facet: softUiWeb }],
 			address: `/w/${pi}`,
 		},
 		context,
