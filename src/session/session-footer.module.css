@@ -1,0 +1,164 @@
+/* The ring beside the model and the card it opens (session-footer.tsx). */
+
+.ringButton {
+	display: inline-flex;
+	flex: none;
+	gap: 0.375rem;
+	align-items: center;
+	block-size: var(--soft-control);
+	padding-inline: 0.5rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+	transition: background-color var(--semantic-transition-feedback);
+}
+
+.ringButton[aria-expanded="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+@media (hover: hover) {
+	.ringButton:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.ringButton:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
+
+/* From 80% and from 95% of the window, as Pi's meter turns; the share stands beside it then. */
+.ringButton[data-soft-ring="warning"] {
+	color: var(--semantic-color-text-warning);
+}
+
+.ringButton[data-soft-ring="negative"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.ring {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	border-radius: 50%;
+	background: conic-gradient(
+		currentColor calc(var(--used) * 1%),
+		var(--semantic-color-background-fill-ghost-neutral-active) 0
+	);
+	mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), black calc(100% - 3px));
+}
+
+@media (forced-colors: active) {
+	.ring {
+		background: conic-gradient(CanvasText calc(var(--used) * 1%), GrayText 0);
+		forced-color-adjust: none;
+	}
+}
+
+/* The card: a row per figure, then where the session works. */
+.card {
+	inline-size: min(19rem, var(--available-width));
+	max-inline-size: none;
+	padding: 0.5rem;
+}
+
+/* Pi's figures as rows: the label it is named by here, its figure at the end, the context's meter under both. */
+.figures > [data-composer-figures] {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.figures [data-figure] {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.375rem 1rem;
+	align-items: center;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.875rem;
+	color: var(--semantic-color-text-primary);
+	text-align: start;
+}
+
+.figures [data-figure]::before {
+	color: var(--semantic-color-text-secondary);
+}
+
+.figures [data-figure="context"]::before {
+	content: var(--context);
+}
+
+.figures [data-figure="cache"]::before {
+	content: var(--cache);
+}
+
+.figures [data-figure="cost"]::before {
+	content: var(--cost);
+}
+
+/* Pi's larger press area around each figure: the rows touch. */
+.figures [data-figure]::after {
+	content: none;
+}
+
+/* "98%" where Pi's short form says "CH 98%": the label says the rest. */
+.figures[data-cache] [data-figure="cache"] [data-figure-value] {
+	font-size: 0;
+}
+
+.figures[data-cache] [data-figure="cache"] [data-figure-value]::after {
+	font: var(--semantic-typography-ui-secondary);
+	content: var(--cache-rate);
+}
+
+.figures [role="meter"] {
+	display: block;
+	grid-row: 2;
+	grid-column: 1 / -1;
+	align-self: auto;
+}
+
+.figures [role="meter"] > span {
+	inline-size: 100%;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+/* A path is long and its end says most: it has a line of its own, and wraps. */
+.location {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 0.5rem 0.75rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.location > :first-child {
+	color: var(--semantic-color-text-secondary);
+}
+
+.location button {
+	overflow: visible;
+	color: var(--semantic-color-text-primary);
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+/* Nothing to name: the session works nowhere, or its place still loads. */
+.location:not(:has(> :nth-child(2))) {
+	display: none;
+}
+
+.refused:not(:empty) {
+	padding: 0 0.75rem 0.5rem;
+}
+
+.refused > [data-error-line] {
+	padding-inline: 0;
+}

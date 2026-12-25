@@ -1,17 +1,23 @@
-// The page's side: the look (`look.module.css`, rules on the composers' own attributes) and the model picker, in place
-// of the built-in one wherever a model is chosen.
+// The page's side: the look (`look.module.css`, `round.module.css`: rules on Pi Roam's own markup), and in place of the
+// built-in ones the model picker, wherever a model is chosen, and the row of a session's composer.
 
 import "./look.module.css";
+import "./round.module.css";
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
 import { ModelPicker, type ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers";
+import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
 import { CardPicker } from "./card/card-picker.tsx";
 import { ListPicker } from "./list/list-picker.tsx";
 import { messages } from "./messages.ts";
+import { SessionFooter } from "./session/session-footer.tsx";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
-	self.contribute(Components, [componentOf(ModelPicker, Picker, { replaces: true })]);
+	self.contribute(Components, [
+		componentOf(ModelPicker, Picker, { replaces: true }),
+		componentOf(ComposerFooterView, SessionFooter, { replaces: true }),
+	]);
 });
 
 /** In a composer the button with its card; in a form or a settings list the plain lists, as the built-in's look. */

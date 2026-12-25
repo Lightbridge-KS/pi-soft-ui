@@ -6,7 +6,7 @@
 	align-items: center;
 	min-inline-size: 0;
 	max-inline-size: 100%;
-	block-size: var(--semantic-dimension-size-medium);
+	block-size: var(--soft-control);
 	padding-inline: 0.75rem;
 	border: 0;
 	border-radius: var(--semantic-dimension-radius-full);
@@ -48,7 +48,7 @@ button.pill[aria-expanded="true"] {
 	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
 }
 
-/* The card. Its blue is the one colour not Pi's own: a vivid one, on which the thumb and the passed dots are white. */
+/* The card (its corners and fill: round.module.css). Its blue is the one colour not Pi's own: a vivid one, on which the thumb and the passed dots are white. */
 .card {
 	--soft-accent: #0a7cff;
 	--soft-accent-text: light-dark(#0868d8, #7cc0ff);
@@ -57,13 +57,6 @@ button.pill[aria-expanded="true"] {
 	max-inline-size: none;
 	padding: 0;
 	overflow: hidden;
-	border-color: var(--semantic-color-border-edge);
-	border-radius: 1.375rem;
-	background: color-mix(
-		in oklab,
-		var(--semantic-color-background-canvas) 65%,
-		var(--semantic-color-background-fill-secondary)
-	);
 	outline: 0;
 }
 

@@ -6,8 +6,9 @@
 
 /* The card: big soft corners, a faint edge, more air. */
 [data-composer] {
-	--soft-radius: 1.5rem;
-	--soft-inset: 0.625rem;
+	--soft-radius: 1.75rem;
+	--soft-inset: 0.5rem;
+	--soft-control: 2.25rem;
 
 	position: relative;
 }
@@ -19,9 +20,19 @@
 	border-color: var(--semantic-color-border-edge);
 }
 
-/* Send and Stop: a solid circle in the text's colour (white on dark, black on light). */
-[data-composer] :is([data-composer-send], [data-composer-stop]) {
+/* The buttons in the field: round, their press fill as large as they are. */
+[data-composer-field] [data-icon-button] {
 	border-radius: var(--semantic-dimension-radius-full);
+}
+
+[data-composer-field] [data-icon-button],
+[data-composer-field] [data-icon-button]::before {
+	inline-size: var(--soft-control);
+	block-size: var(--soft-control);
+}
+
+/* Send and Stop: solid, in the text's colour (white on dark, black on light). */
+[data-composer] :is([data-composer-send], [data-composer-stop]) {
 	color: var(--semantic-color-background-canvas);
 }
 
@@ -32,63 +43,25 @@
 }
 
 /*
- * The row below the field (the model, and in a session where it works and its figures) moves into the card, left of
- * Send. It stays below, as built in, in a narrow composer with more than the model in the row, and where a plugin put a
- * button beside Send (a `span` of the controls holding something else): the row would lie over it.
+ * The row below the field (in a session the ring, then the model) moves into the card, left of Send. It stays below, as
+ * built in, where a plugin put a button beside Send (a `span` of the controls holding something else): the row would lie
+ * over it.
  */
-@container (inline-size > 40rem) {
-	[data-composer-field]:not(:has(> :last-child > span > :not([data-composer-send], [data-composer-stop])))
-		~ [data-composer-footer] {
-		position: absolute;
-		inset-block-end: calc(
-			var(--semantic-dimension-space-padding-small) +
-			var(--soft-inset) +
-			var(--semantic-dimension-border-width-small)
-		);
-		inset-inline-end: calc(
-			var(--soft-inset) +
-			var(--semantic-dimension-size-medium) +
-			var(--semantic-dimension-space-gap-small)
-		);
-		flex-wrap: nowrap;
-		align-items: center;
-		min-block-size: var(--semantic-dimension-size-medium);
-		max-inline-size: 65%;
-		margin: 0;
-		column-gap: var(--semantic-dimension-space-gap-x-small);
-	}
-}
-
-/* In the card the model stands beside Send in a session too, the location and figures before it. */
-@container (inline-size > 40rem) {
-	[data-composer-footer] > :has(> [data-soft-picker]) {
-		order: 1;
-	}
-
-	/* The context meter's track has the card's own fill as built in: seen on the card, it needs another. */
-	[data-composer-footer] [data-composer-figures] [role="meter"] > span {
-		background: var(--semantic-color-background-fill-ghost-neutral-active);
-	}
-}
-
-/* The model alone (the start screen) is short enough for the card at any width. */
 [data-composer-field]:not(:has(> :last-child > span > :not([data-composer-send], [data-composer-stop])))
-	~ [data-composer-footer]:has(> [data-soft-picker]) {
+	~ [data-composer-footer]:has(> :is([data-soft-picker], [data-soft-ring])) {
 	position: absolute;
 	inset-block-end: calc(
 		var(--semantic-dimension-space-padding-small) +
 		var(--soft-inset) +
 		var(--semantic-dimension-border-width-small)
 	);
-	inset-inline-end: calc(
-		var(--soft-inset) +
-		var(--semantic-dimension-size-medium) +
-		var(--semantic-dimension-space-gap-small)
-	);
+	inset-inline-end: calc(var(--soft-inset) + var(--soft-control) + var(--semantic-dimension-space-gap-small));
+	flex-wrap: nowrap;
 	align-items: center;
-	min-block-size: var(--semantic-dimension-size-medium);
-	max-inline-size: calc(100% - 8rem);
+	min-block-size: var(--soft-control);
+	max-inline-size: calc(100% - 9rem);
 	margin: 0;
+	column-gap: 0;
 }
 
 /*
@@ -98,7 +71,7 @@
  */
 [data-coding-start-composer]:not(:has([data-notice], [data-composer-state], [data-coding-start-login]))
 	[data-coding-start-places]:last-child {
-	--tuck: 1.5rem;
+	--tuck: 1.75rem;
 
 	box-sizing: border-box;
 	justify-content: flex-start;
@@ -109,7 +82,7 @@
 	padding-block: var(--semantic-dimension-space-padding-small)
 		calc(var(--tuck) + var(--semantic-dimension-space-padding-small));
 	padding-inline: var(--semantic-dimension-space-padding-medium);
-	border-radius: 1.25rem 1.25rem 0 0;
+	border-radius: 1.5rem 1.5rem 0 0;
 	background: color-mix(
 		in oklab,
 		var(--semantic-color-background-fill-secondary) 45%,

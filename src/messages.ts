@@ -1,4 +1,4 @@
-// The texts people read: the picker's names, its levels, what an empty or a searched list says.
+// The texts people read: the picker's names, its levels, what an empty or a searched list says, the session's card.
 
 import { softComposer } from "./plugin.ts";
 
@@ -39,5 +39,12 @@ export const messages = softComposer.messages({
 		high: "High",
 		xhigh: "Extra high",
 		max: "Max",
+		session: (context: string) => (context === "" ? "Session details" : `Session details. ${context}`),
+		sessionDetails: "Session details",
+		percent: (share: number) => `${share}%`,
+		contextRow: "Context",
+		cacheRow: "Cache hit rate",
+		costRow: "Cost",
+		worksIn: "Works in",
 	},
 });

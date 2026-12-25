@@ -10,14 +10,16 @@ A Pi Roam plugin that gives every composer a softer look and one button for the 
 
 ## What it changes
 
-- **The card**: rounded corners, a fainter edge, a solid round Send. The model moves inside, beside Send; in a session the location and the figures stand before it.
+- **The card**: rounded corners, a fainter edge, round buttons, a solid Send. The model moves inside, beside Send.
+- **The ring**: in a session, one ring shows how full the context is, in place of the row of figures. From 80% it changes colour and says the share. It opens a card with the context, the cache hit rate and the cost, each opening its detail, and the folder the session works in.
 - **The start screen**: the line saying where to work becomes a tray tucked behind the card.
 - **The model button**: opens a card with a slider for the thinking level. The model's name in the card leads to the models.
 - **The models**: a search over all of them, and a rail with your favorites and each model provider. A row shows how much the model reads (its context window) and which model is the default for new sessions. The gear opens the provider's settings. Escape or the arrow goes back to the slider.
 - **Favorites**: press the star on a row, or Alt+Enter in the search for the highlighted model. They are saved per person on the Pi, so they are the same in every browser. The list opens at the favorites when the current model is one of them.
+- **Round corners around it**: the cards and suggestions that open from the composer, the notices above it, the message bubbles, the button to the newest message, and every tooltip in Pi Roam.
 - **Settings and set-up screens**: the model rows work and look as the built-in ones.
 
-In a narrow session composer the model row stays below the card, as it does when another plugin adds a button beside Send.
+When another plugin adds a button beside Send, the ring and the model stay below the card.
 
 ## Install
 
@@ -47,7 +49,9 @@ After an edit, press Apply on the Plugins page. After a change to `package.json`
 | In `src/` | What |
 | --- | --- |
 | `web.tsx`, `server.ts` | where Pi starts the plugin: on the page and on the server |
-| `look.module.css` | the look of every composer: the card, Send, the start screen's tray |
+| `look.module.css` | the look of every composer: the card, its buttons, the start screen's tray |
+| `round.module.css` | round corners on what opens from the composer and stands around it |
+| `session/` | the ring and its card, in place of a session composer's row of figures |
 | `card/` | the composer's model button and its card: the slider (`level-view.tsx`), the models (`models-view.tsx`) with their rail and rows; the blue is `--soft-accent` in `card-picker.module.css` |
 | `list/` | the model rows in settings and set-up screens |
 | `models/` | grouping and searching the models, the thinking levels, the state of a searched list |

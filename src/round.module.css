@@ -1,0 +1,57 @@
+/*
+ * Round corners on what opens from a composer and stands around it, on Pi Roam's own markup (as `look.module.css`).
+ */
+
+/*
+ * The cards: the plugin's own, Pi's details of a figure and of the folder (on a phone a sheet's content, which keeps its
+ * look), the suggestions, a phone's more buttons.
+ */
+:is(
+		[data-soft-card],
+		[data-soft-session],
+		[data-figure-detail],
+		[data-sessions-where-popup]:not([data-sheet-frame] *),
+		[data-suggestions],
+		[data-composer-more-popup]
+	) {
+	border-color: var(--semantic-color-border-edge);
+	border-radius: 1.375rem;
+	background: color-mix(
+		in oklab,
+		var(--semantic-color-background-canvas) 65%,
+		var(--semantic-color-background-fill-secondary)
+	);
+}
+
+[data-figure-detail] {
+	padding: 1rem;
+}
+
+[data-suggestions] {
+	padding: 0.375rem;
+}
+
+[data-suggestions] [role="option"] {
+	border-radius: 0.875rem;
+}
+
+/* A line of text makes a pill of it, more lines a small card. */
+[class*="tooltip-module_popup"] {
+	padding: 0.25rem 0.75rem;
+	border-radius: 0.875rem;
+}
+
+/* The notices above the field. */
+[data-composer] :is([data-notice], [data-composer-state], [data-upload-waiting]) {
+	border-radius: 1rem;
+}
+
+/* The way to the newest message. */
+[data-transcript-to-end] > button {
+	border-radius: var(--semantic-dimension-radius-full);
+}
+
+/* A message's bubble (its first child; its actions stand below). */
+[data-transcript-user] > :first-child {
+	border-radius: 1.25rem;
+}
