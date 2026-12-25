@@ -40,9 +40,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+          state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>&1) || true
           case "$state" in
-            none) gh release create "$TAG" --draft --verify-tag --title "Soft UI $TAG" --notes-file "$RUNNER_TEMP/notes.md" ;;
+            "release not found") gh release create "$TAG" --draft --verify-tag --title "Soft UI $TAG" --notes-file "$RUNNER_TEMP/notes.md" ;;
             true) gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md" ;;
-            *) echo "::error::$TAG is published already: raise the version for a new release."; exit 1 ;;
+            false) echo "::error::$TAG is published already: raise the version for a new release."; exit 1 ;;
+            *) echo "::error::Could not look for a release of $TAG: $state"; exit 1 ;;
           esac

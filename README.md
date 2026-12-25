@@ -82,18 +82,19 @@ After an edit, press Apply on the Plugins page. After a change to `package.json`
 
 ## Release it
 
-The version in `plugin.json` counts; `package.json` and `package-lock.json` carry the same. GitHub runs the checks on every pull request and on `main`, and drafts a release from a tag:
+GitHub runs the checks on every pull request and on `main`, and drafts a release from a tag:
 
-1. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [<version>] - <year-month-day>`. `node scripts/release-notes.ts v<version>` prints the notes, or says what does not agree yet.
-2. Commit, push, and wait for the checks on `main`.
-3. Tag that commit and push the tag:
+1. Set the version in `plugin.json`, and the same one with `npm version <version> --no-git-tag-version`, which writes `package.json` and `package-lock.json`. The first release, 0.1.0, has it already.
+2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [<version>] - <year-month-day>`. `node scripts/release-notes.ts v<version>` prints the notes, or says what does not agree yet.
+3. Commit, push, and wait for the checks on `main`.
+4. Tag that commit and push the tag:
 
    ```sh
    git tag -a v<version> -m "Soft UI <version>"
    git push origin v<version>
    ```
 
-4. Read the draft on the [releases page](https://github.com/Lightbridge-KS/pi-soft-ui/releases) and publish it.
+5. Read the draft on the [releases page](https://github.com/Lightbridge-KS/pi-soft-ui/releases) and publish it.
 
 To rehearse, start the **Release** workflow by hand on `main`: it runs the checks and shows the coming notes in its summary, and makes no release.
 
