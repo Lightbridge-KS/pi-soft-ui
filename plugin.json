@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "kittipos.soft-composer",
+	"version": "0.1.0",
+	"title": "Soft composer",
+	"description": "Gives every composer a softer look: a rounded card, a round Send, and one model button that opens a thinking slider and the models."
+}

@@ -1,0 +1,78 @@
+/* The model picker in settings lists and forms (list-picker.tsx), as the built-in one looks there. */
+
+.fields {
+	display: inline-flex;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	align-items: center;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.name {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.name > small {
+	margin-inline-start: var(--semantic-dimension-space-gap-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: inherit;
+}
+
+/* A settings row's value as its list's trigger, pressed anywhere on the row (the row's item is its containing block). */
+.row {
+	position: static;
+	justify-content: flex-end;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	padding-inline: 0;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.row::after {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	content: "";
+}
+
+@media (hover: hover) {
+	.row:hover::after {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.row:focus-visible {
+	border-color: transparent;
+	outline: none;
+}
+
+.row:focus-visible::after {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-halo));
+}
+
+.noModel {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	min-block-size: var(--semantic-dimension-size-large);
+	padding-inline: calc(
+		var(--semantic-dimension-space-padding-x-small) +
+		var(--semantic-dimension-space-control-padding-inline-small)
+	);
+	border: 0;
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	cursor: pointer;
+}
