@@ -1,5 +1,6 @@
 // The composer's model picker on page stand-ins (`/v1/testing/page`): the slider writes one level per change, a searched
-// model is picked with Enter, Escape goes from the models back to the slider and then closes; and the search itself.
+// model is picked with Enter, Escape goes from the models back to the slider, a star is saved as the person's favorite and
+// the list opens at it; and the search, the favorites and the context sizes themselves.
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
@@ -10,7 +11,8 @@ import { type PageStandIns, pageStandIns } from "@earendil-works/pi-roam/v1/test
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { CardPicker } from "../card-picker.tsx";
-import { chosenIn, groupsOf, offeredTwice, searched } from "../models.ts";
+import { Favorites, toggled } from "../favorites.ts";
+import { chosenIn, contextText, favoritesIn, groupsOf, offeredTwice, searched } from "../models.ts";
 import softComposerWeb from "../web.tsx";
 
 const pi = ids.workspace("pi");
@@ -37,9 +39,11 @@ const FIRST = { provider: "OpenAI-id", model: "gpt-6.2-sol", thinking: "medium" 
 
 let page: PageStandIns;
 let picks: ModelChoice[];
+/** The choice the picker starts with. */
+let first: ModelChoice;
 
 function Picker() {
-	const [value, setValue] = useState(FIRST);
+	const [value, setValue] = useState(first);
 	const onChange = (choice: ModelChoice) => {
 		picks.push(choice);
 		setValue(choice);
@@ -49,20 +53,22 @@ function Picker() {
 
 beforeEach(async () => {
 	picks = [];
+	first = FIRST;
 	page = await pageStandIns(
 		{
 			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", things: [] },
+			preferences: [[Favorites, [{ provider: "Gone-id", model: "gone" }]]],
 			builtIns: ["things", "transcript", "mentions", "preferences"],
 			facets: [{ name: "kittipos.soft-composer", facet: softComposerWeb }],
 			address: `/w/${pi}`,
 		},
 		context,
 	);
-	page.render(<Picker />);
 });
 afterEach(() => page.close(context));
 
 it("shows a level while it is dragged and writes the one it ends at", async () => {
+	page.render(<Picker />);
 	await page.user.click(await page.screen.findByRole("button", { name: "Model: GPT-6.2 Sol, thinking: Medium" }));
 	const slider = await page.screen.findByRole("slider", { name: "Thinking level" });
 	fireEvent.input(slider, { target: { value: "4" } });
@@ -75,6 +81,7 @@ it("shows a level while it is dragged and writes the one it ends at", async () =
 });
 
 it("goes to the models, back with Escape, and picks a searched one", async () => {
+	page.render(<Picker />);
 	await page.user.click(await page.screen.findByRole("button", { name: /^Model:/ }));
 	// Two providers offer it: the card says whose it is.
 	const toModels = await page.screen.findByRole("button", { name: "GPT-6.2 Sol · OpenAI" });
@@ -86,6 +93,69 @@ it("goes to the models, back with Escape, and picks a searched one", async () =>
 	await page.screen.findByRole("button", { name: "Model: Kimi K3, thinking: Medium" });
 	assert.equal(picks.length, 1);
 	assert.deepEqual(page.errors, []);
+});
+
+it("keeps a starred model as a favorite, and opens the models there", async () => {
+	page.render(<Picker />);
+	await page.user.click(await page.screen.findByRole("button", { name: /^Model:/ }));
+	await page.user.click(await page.screen.findByRole("button", { name: "GPT-6.2 Sol · OpenAI" }));
+	const entry = async (name: string) =>
+		(await page.screen.findByRole("button", { name })).getAttribute("aria-pressed");
+	assert.equal(await entry("OpenAI"), "true", "no favorite yet: the chosen model's provider");
+	const search = await page.screen.findByRole("combobox", { name: "Search models" });
+	await page.user.type(search, "gpt openai{Alt>}{Enter}{/Alt}");
+	await page.screen.findByRole("option", { name: "GPT-6.2 Sol, OpenAI, favorite" });
+	assert.deepEqual(picks, [], "a star picks nothing");
+	await page.user.type(search, "{Escape}");
+	await page.user.click(await page.screen.findByRole("button", { name: "GPT-6.2 Sol · OpenAI" }));
+	assert.equal(await entry("Favorites"), "true");
+	// The favorite whose provider is gone isn't listed.
+	await waitFor(() => assert.equal(page.screen.getAllByRole("option").length, 1));
+	assert.deepEqual(page.errors, []);
+});
+
+it("picks nothing with Enter right after a move along the rail", async () => {
+	page.render(<Picker />);
+	await page.user.click(await page.screen.findByRole("button", { name: /^Model:/ }));
+	await page.user.click(await page.screen.findByRole("button", { name: "GPT-6.2 Sol · OpenAI" }));
+	await page.user.type(await page.screen.findByRole("combobox", { name: "Search models" }), "{ArrowDown}{ArrowDown}");
+	await waitFor(() => assert.ok(document.querySelector("[role=option][data-highlighted]") !== null));
+	await page.user.click(page.screen.getByRole("button", { name: "Radius" }));
+	await page.screen.findByRole("option", { name: "Kimi K3, Radius" });
+	assert.ok(document.querySelector("[role=option][data-highlighted]") === null, "no row is on yet");
+	await page.user.keyboard("{Enter}");
+	await page.user.keyboard("{Alt>}{Enter}{/Alt}");
+	assert.deepEqual(picks, []);
+	assert.ok(page.screen.queryByRole("option", { name: /favorite/ }) === null, "nor starred");
+});
+
+it("opens at the provider of a model that is offered no longer", async () => {
+	first = { ...FIRST, model: "retired" as ModelChoice["model"] };
+	page.render(<Picker />);
+	await page.user.click(await page.screen.findByRole("button", { name: /^Model:/ }));
+	await page.user.click(await page.screen.findByRole("button", { name: "retired" }));
+	assert.equal((await page.screen.findByRole("button", { name: "OpenAI" })).getAttribute("aria-pressed"), "true");
+	await page.screen.findByRole("option", { name: "Tiny Plain, OpenAI" });
+});
+
+it("adds and takes away favorites, and lists those offered in their order", () => {
+	const [gone, sol, kimi] = [
+		{ provider: "Gone-id", model: "gone" },
+		{ provider: "OpenAI-id", model: "gpt-6.2-sol" },
+		{ provider: "Radius-id", model: "kimi-k3" },
+	];
+	const all = toggled(toggled([gone], kimi), sol);
+	assert.deepEqual(all, [gone, kimi, sol]);
+	assert.deepEqual(toggled(all, kimi), [gone, sol], "the one not offered now stays stored");
+	assert.deepEqual(
+		favoritesIn(groupsOf(ROWS), all).map((model) => model.info.name),
+		["Kimi K3", "GPT-6.2 Sol"],
+	);
+});
+
+it("says a context window short", () => {
+	const said = [128_000, 272_000, 999_999, 1_000_000, 1_048_576, 1_500_000, 2_000_000].map(contextText);
+	assert.deepEqual(said, ["128k", "272k", "1M", "1M", "1M", "1.5M", "2M"]);
 });
 
 it("searches names, ids and providers alike, and tells a model two providers offer", () => {

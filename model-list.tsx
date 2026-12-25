@@ -1,14 +1,23 @@
-// The searched list of models, as the card and the plain lists show it (Elanor's searchable dropdown).
+// The searched list of models (Elanor's searchable dropdown): its state, the card's and the plain lists', and the plain
+// lists' rows.
 
 import { SearchableDropdown } from "@earendil-works/elanor-react";
 import { useMemo, useState } from "react";
 import { type Group, type Listed, searched } from "./models.ts";
 
-/** The list's state: what `SearchableDropdown.Root` takes (`root`), the groups to show and the query. */
-export function useModelList(groups: readonly Group[], chosen: Listed | undefined, onPick: (model: Listed) => void) {
+/**
+ * The list's state over all `groups`' models: what `SearchableDropdown.Root` takes (`root`), the query, and the groups
+ * to show: `idle` until something is typed, then every model found.
+ */
+export function useModelList(
+	groups: readonly Group[],
+	idle: readonly Group[],
+	chosen: Listed | undefined,
+	onPick: (model: Listed) => void,
+) {
 	const [query, setQuery] = useState("");
 	const all = useMemo(() => groups.flatMap((group) => group.models), [groups]);
-	const shown = useMemo(() => searched(groups, query), [groups, query]);
+	const shown = useMemo(() => (query.trim() === "" ? idle : searched(groups, query)), [groups, idle, query]);
 	const found = useMemo(() => shown.flatMap((group) => group.models), [shown]);
 	const root = {
 		items: all,
@@ -27,17 +36,12 @@ export function useModelList(groups: readonly Group[], chosen: Listed | undefine
 }
 
 /** The rows, under their providers' names. */
-export function ModelRows({ groups, className }: { readonly groups: readonly Group[]; readonly className?: string }) {
+export function ModelRows({ groups }: { readonly groups: readonly Group[] }) {
 	return groups.map((group) => (
 		<SearchableDropdown.Group key={group.provider}>
 			<SearchableDropdown.GroupLabel>{group.label}</SearchableDropdown.GroupLabel>
 			{group.models.map((model) => (
-				<SearchableDropdown.Item
-					className={className}
-					data-providers-model={model.info.model}
-					key={model.key}
-					value={model}
-				>
+				<SearchableDropdown.Item data-providers-model={model.info.model} key={model.key} value={model}>
 					{model.info.name}
 					<SearchableDropdown.ItemIndicator />
 				</SearchableDropdown.Item>

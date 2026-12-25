@@ -1,7 +1,7 @@
 // A composer's model picker: one button naming the model and its thinking level, opening a card with a slider for the
 // level; the model's name in it leads to the models, in the same card.
 
-import { announce, type PopoverPopupProps, SearchableDropdown, Skeleton } from "@earendil-works/elanor-react";
+import { announce, type PopoverPopupProps, Skeleton } from "@earendil-works/elanor-react";
 import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
 import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
@@ -10,8 +10,9 @@ import type { ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers"
 import { type CSSProperties, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./card-picker.module.css";
 import { messages } from "./messages.ts";
-import { ModelRows, useModelList } from "./model-list.tsx";
 import { chosenIn, type Group, groupsOf, type Listed, offeredTwice } from "./models.ts";
+import { ModelsView } from "./models-view.tsx";
+import { useFavorites } from "./use-favorites.ts";
 
 type Level = ModelChoice["thinking"];
 
@@ -25,10 +26,7 @@ type View = "level" | "models";
 export function CardPicker(props: ModelPickerProps) {
 	const { t } = useMessages(messages);
 	const { models, value, onChange } = props;
-	const groups = useMemo(
-		() => (models === undefined ? undefined : groupsOf(models, value?.provider)),
-		[models, value?.provider],
-	);
+	const groups = useMemo(() => (models === undefined ? undefined : groupsOf(models)), [models]);
 	if (groups === undefined)
 		return (
 			<span className={styles.pill} data-providers-picker="loading" data-soft-picker="" inert>
@@ -78,6 +76,8 @@ function Card({
 	const [dragged, setDragged] = useState<Level>();
 	const level = dragged ?? value?.thinking ?? DEFAULT_LEVEL;
 	const [adding, setAdding] = useState(false);
+	// Held with the button, not the list: the list opens knowing them.
+	const favorites = useFavorites();
 	// Where the card stands, decided as it opens and kept while it is open: it never jumps as its content changes.
 	const [place, setPlace] = useState<Place>({ side: "top", align: "end" });
 
@@ -183,11 +183,8 @@ function Card({
 									onModels={() => setView("models")}
 									onPick={setLevel}
 								/>
-							) : (
-								<ModelsView
-									card={card}
-									chosen={chosen}
-									groups={groups}
+							) : groups.length === 0 ? (
+								<NoModels
 									onAdd={
 										addProvidersAt === undefined
 											? undefined
@@ -196,6 +193,17 @@ function Card({
 													setAdding(true);
 												}
 									}
+								/>
+							) : (
+								<ModelsView
+									at={addProvidersAt}
+									card={card}
+									chosen={chosen}
+									current={value?.provider}
+									favorites={favorites}
+									groups={groups}
+									onBack={levels ? () => setView("level") : undefined}
+									onLeave={() => opened.onOpenChange(false)}
 									onPick={pick}
 								/>
 							)}
@@ -305,65 +313,17 @@ function levelAt(value: string): Level {
 	return THINKING_LEVELS[Number(value)] ?? DEFAULT_LEVEL;
 }
 
-/** Scrolls `list` to its chosen row, and nothing around it (`scrollIntoView` scrolls the page too). */
-function centreChosen(list: HTMLElement): void {
-	const row = list.querySelector("[data-selected]")?.getBoundingClientRect();
-	if (row === undefined) return;
-	const box = list.getBoundingClientRect();
-	list.scrollTop += (row.top + row.bottom - box.top - box.bottom) / 2;
-}
-
-/** The models: their heading is the search field, the chosen one in sight as they show. */
-function ModelsView({
-	groups,
-	chosen,
-	card,
-	onPick,
-	onAdd,
-}: {
-	readonly groups: readonly Group[];
-	readonly chosen: Listed | undefined;
-	readonly card: { readonly current: HTMLDivElement | null };
-	readonly onPick: (model: Listed) => void;
-	readonly onAdd: (() => void) | undefined;
-}) {
+/** No provider offers a model: so it says, with the way to add one. */
+function NoModels({ onAdd }: { readonly onAdd: (() => void) | undefined }) {
 	const { t } = useMessages(messages);
-	const { root, shown, query } = useModelList(groups, chosen, onPick);
-	const list = useRef<HTMLDivElement>(null);
-	const search = useRef<HTMLInputElement>(null);
-	useEffect(() => {
-		if (list.current !== null) centreChosen(list.current);
-		// On a touch screen the search would raise the keyboard: the card takes the focus instead.
-		const to = matchMedia("(pointer: coarse)").matches ? card.current : (search.current ?? card.current);
-		to?.focus({ preventScroll: true });
-	}, [card]);
-	if (groups.length === 0)
-		return (
-			<div className={styles.none}>
-				{t("noModelsHere")}
-				{onAdd === undefined ? null : (
-					<button className={styles.add} onClick={onAdd} type="button">
-						{t("addProvider")}
-					</button>
-				)}
-			</div>
-		);
 	return (
-		<div className={styles.modelsView}>
-			<SearchableDropdown.Root {...root} inline inputValue={query} open>
-				<SearchableDropdown.InputGroup className={styles.search}>
-					<SearchableDropdown.Input
-						aria-label={t("searchModels")}
-						data-soft-search=""
-						placeholder={t("selectModel")}
-						ref={search}
-					/>
-				</SearchableDropdown.InputGroup>
-				<SearchableDropdown.Empty className={styles.empty}>{t("noneFound")}</SearchableDropdown.Empty>
-				<SearchableDropdown.List aria-label={t("models")} className={styles.models} ref={list}>
-					<ModelRows className={styles.option} groups={shown} />
-				</SearchableDropdown.List>
-			</SearchableDropdown.Root>
+		<div className={styles.none}>
+			{t("noModelsHere")}
+			{onAdd === undefined ? null : (
+				<button className={styles.add} onClick={onAdd} type="button">
+					{t("addProvider")}
+				</button>
+			)}
 		</div>
 	);
 }

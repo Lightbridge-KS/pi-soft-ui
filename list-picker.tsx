@@ -81,7 +81,7 @@ function PickModel({
 }) {
 	const { t } = useMessages(messages);
 	const popup = usePopup();
-	const { root, shown, setQuery } = useModelList(groups, chosen, ({ provider, info }) => {
+	const { root, shown, setQuery } = useModelList(groups, groups, chosen, ({ provider, info }) => {
 		if (value?.provider !== provider || value.model !== info.model)
 			onChange({ provider, model: info.model, thinking: value?.thinking ?? DEFAULT_LEVEL });
 	});
