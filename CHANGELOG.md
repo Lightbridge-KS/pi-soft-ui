@@ -9,6 +9,8 @@ Around the page:
 - Two shades: a lighter sidebar beside a darker page, which has a round corner there. In the light theme, light grey beside white.
 - Soft tabs over hairlines, which also stand beside the sidebar and between the halves of a split view.
 - Round rows in the sidebar, and a list that fades out above its foot.
+- The sidebar folds away whole, from a button at the window's top left that brings it back. New stands beside it meanwhile.
+- The Inbox as a row below Search, with how many requests wait, and Settings by its name at the sidebar's foot.
 - A round command menu with its rows closer together, and round menus, lists of choices and dialogs.
 - Round message bubbles, tooltips, notices and button to the newest message.
 

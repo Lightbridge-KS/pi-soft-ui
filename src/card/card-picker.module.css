@@ -48,11 +48,8 @@ button.pill[aria-expanded="true"] {
 	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
 }
 
-/* The card (its corners and fill: round.module.css). Its blue is the one colour not Pi's own: a vivid one, on which the thumb and the passed dots are white. */
+/* The card (its corners and fill: round.module.css). */
 .card {
-	--soft-accent: #0a7cff;
-	--soft-accent-text: light-dark(#0868d8, #7cc0ff);
-
 	inline-size: min(20.5rem, var(--available-width));
 	max-inline-size: none;
 	padding: 0;

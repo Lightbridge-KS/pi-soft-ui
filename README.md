@@ -4,7 +4,9 @@
 
 A Pi Roam plugin that makes the whole page softer: a lighter sidebar beside a darker page, round corners, hairlines, one card for the composer, one ring for the session's figures, and one button for the model and its thinking level.
 
-![Pi Roam's coding app in the dark theme: a lighter sidebar, beside it the darker page with a round corner, soft tabs over a hairline, a conversation above the composer, and the files of the project at the right.](assets/overview.png)
+![Pi Roam's coding app in the dark theme: a lighter sidebar with the Inbox on top and Settings at its foot, beside it the darker page with a round corner, soft tabs over a hairline, a conversation above the composer, and the files of the project at the right.](assets/overview.png)
+
+![The same window with the sidebar folded away: at the top left the button that brings it back, with a blue dot, and New beside it.](assets/sidebar-folded.png)
 
 | The session's figures | The command menu | A dialog |
 | --- | --- | --- |
@@ -21,7 +23,8 @@ Around the page:
 - **The shades**: the sidebar is a little lighter than built in, the page a little darker, with a round corner beside the sidebar. In the light theme the page is white and the sidebar light grey. The page's shade applies to every screen of Pi Roam.
 - **The lines**: those beside the sidebar, below the tabs, between the halves of a split view and below the top bar are fainter, and half a pixel thin where the screen can draw that.
 - **The tabs**: soft fills on the page itself. In a split view the half you type in has the stronger one.
-- **The sidebar**: round rows, and a long list fades out above the buttons at its foot. Folded, it is part of the page.
+- **The sidebar**: round rows, and a long list fades out above its foot. The Inbox is a row below Search, with how many requests wait. At the foot stand Settings by its name, the switch for things, and Home.
+- **Folding the sidebar**: its button stands at the window's top left, in the Mac app after the server's name. Folded, the sidebar is away; beside the button is New then, and a dot on it says that a request waits.
 - **The command menu**: a round panel with a pill for its search, its rows closer together. The pickers for a project or a folder are pages of it.
 - **Menus, lists of choices and dialogs**: round corners, in a shade set off from the page. In a dialog, a list of settings is one round group.
 
@@ -75,8 +78,9 @@ After an edit, press Apply on the Plugins page. After a change to `package.json`
 | `popups.module.css` | menus, lists of choices, the command menu and dialogs |
 | `look.module.css` | the look of every composer: the card, its buttons, the start screen's tray |
 | `round.module.css` | round corners on what opens from the composer and stands around it |
+| `sidebar/` | the sidebar's foot, the Inbox's row, and the buttons at the window's top left |
 | `session/` | the ring and its card, in place of a session composer's row of figures |
-| `card/` | the composer's model button and its card: the slider (`level-view.tsx`), the models (`models-view.tsx`) with their rail and rows; the blue is `--soft-accent` in `card-picker.module.css` |
+| `card/` | the composer's model button and its card: the slider (`level-view.tsx`), the models (`models-view.tsx`) with their rail and rows; the blue is `--soft-accent` in `shades.module.css` |
 | `list/` | the model rows in settings and set-up screens |
 | `models/` | grouping and searching the models, the thinking levels, the state of a searched list |
 | `favorites/` | the favorites: the stored preference and its use on the page |

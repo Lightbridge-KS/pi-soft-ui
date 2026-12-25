@@ -1,6 +1,6 @@
 /*
- * The shades the look is drawn in: a sidebar and a page of two shades, what opens over them raised, and hairlines. The
- * other modules read them from here.
+ * The shades the look is drawn in: a sidebar and a page of two shades, what opens over them raised, hairlines, and a
+ * blue. The other modules read them from here.
  */
 
 :root {
@@ -10,6 +10,9 @@
 	--soft-dim: rgb(0 0 0 / 0.16);
 	--soft-line: color-mix(in oklab, var(--semantic-color-border-secondary) 48%, transparent);
 	--soft-hair: 1px;
+	/* The one colour that is not Pi's own: a vivid blue, white on it: the slider, a count, a dot. */
+	--soft-accent: #0a7cff;
+	--soft-accent-text: light-dark(#0868d8, #7cc0ff);
 }
 
 /* Dark, as the design tokens choose it: by the device, or by the person's own choice of theme. */

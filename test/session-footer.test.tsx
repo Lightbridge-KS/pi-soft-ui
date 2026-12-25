@@ -80,7 +80,7 @@ beforeEach(async () => {
 	page = await pageStandIns(
 		{
 			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", things: [] },
-			builtIns: ["things", "transcript", "mentions", "preferences"],
+			builtIns: ["things", "transcript", "mentions", "preferences", "coding"],
 			facets: [{ name: "kittipos.soft-ui", facet: softUiWeb }],
 			address: `/w/${pi}`,
 		},

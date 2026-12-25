@@ -1,4 +1,5 @@
-// The texts people read: the picker's names, its levels, what an empty or a searched list says, the session's card.
+// The texts people read: the picker's names, its levels, what an empty or a searched list says, the session's card,
+// the sidebar's buttons.
 
 import { softUi } from "./plugin.ts";
 
@@ -46,5 +47,14 @@ export const messages = softUi.messages({
 		cacheRow: "Cache hit rate",
 		costRow: "Cost",
 		worksIn: "Works in",
+		showSidebar: "Show sidebar",
+		showSidebarWaiting: (inbox: string) => `Show sidebar. ${inbox}`,
+		hideSidebar: "Hide sidebar",
+		newSession: "New session",
+		settings: "Settings",
+		home: "Home",
+		showContent: "Show content",
+		showAllThings: "Show all things",
+		hideThings: "Hide things",
 	},
 });

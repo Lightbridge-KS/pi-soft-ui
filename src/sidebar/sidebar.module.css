@@ -1,0 +1,142 @@
+/*
+ * The sidebar's foot, its Inbox row and the buttons at the window's top left. `--rail-…` are Pi's own measures of the
+ * sidebar and a phone's drawer: how far a row stands from the edge, and its icon from the row's.
+ */
+
+.foot {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.625rem 0.875rem 0 var(--rail-inset, 0.5rem);
+}
+
+/* As New and Search: its icon and its name stand under theirs. */
+.settings {
+	--semantic-color-background-fill-ghost-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+	--semantic-color-background-fill-ghost-active: var(--semantic-color-background-fill-ghost-neutral-active);
+
+	justify-content: flex-start;
+	gap: 0.5rem;
+	margin-inline-end: auto;
+	min-block-size: var(--semantic-dimension-size-medium);
+	padding-inline: var(--rail-row-start, 0.875rem) 0.875rem;
+	border-radius: 0.75rem;
+	color: var(--semantic-color-text-secondary);
+}
+
+.settings[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.home {
+	display: grid;
+	place-items: center;
+	flex: none;
+	inline-size: var(--semantic-dimension-size-small);
+	block-size: var(--semantic-dimension-size-small);
+}
+
+/* Room for a finger, as Pi's rows and buttons have on a phone. */
+@media (width < 48rem) {
+	.settings {
+		min-block-size: var(--semantic-dimension-size-large);
+	}
+
+	.foot [data-icon-button],
+	.home {
+		inline-size: var(--semantic-dimension-size-medium);
+		block-size: var(--semantic-dimension-size-medium);
+	}
+}
+
+.count {
+	flex: none;
+	box-sizing: border-box;
+	min-inline-size: 1.125rem;
+	min-block-size: 0.5rem;
+	margin-inline-start: auto;
+	padding-inline: 0.3125rem;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--soft-accent);
+	color: #fff;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.125rem;
+	text-align: center;
+}
+
+/* No number in Pi's words: a dot. */
+.count:empty {
+	min-inline-size: 0.5rem;
+	padding: 0;
+}
+
+.controls {
+	--app-region: no-drag;
+
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+/* In a top row the app shares: over the sidebar, or over the page once the sidebar is away. */
+.inRow {
+	position: fixed;
+	z-index: 2;
+	/* Physical sides, as the row's: the area is the window's. */
+	top: var(--titlebar-area-y, 0px);
+	left: var(--titlebar-area-x, 0px);
+	block-size: var(--app-title-row, 2.5rem);
+	padding-inline: 0.875rem 0.25rem;
+	visibility: visible;
+}
+
+.toggle {
+	position: relative;
+	margin: 0;
+	inline-size: var(--semantic-dimension-size-medium);
+	block-size: var(--semantic-dimension-size-medium);
+	border-radius: 0.625rem;
+}
+
+/* Folded is no state of the button to show: what it opens is away. */
+.toggle[aria-expanded="false"]:not(:hover, :active) {
+	background: transparent;
+}
+
+.dot {
+	position: absolute;
+	inset-block-start: 0.25rem;
+	inset-inline-end: 0.25rem;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--soft-accent);
+	box-shadow: 0 0 0 2px var(--soft-page);
+}
+
+/* Under a bar of Pi's own New keeps off its line, as far as a row from the sides. In a top row the app shares it has it. */
+[data-coding-sidebar] [data-coding-rail] {
+	padding-block-start: max(0px, 0.5rem - var(--title-row-block-size, 0px));
+}
+
+/* Folded, the sidebar is away. It stays laid out, out of sight: the list keeps where it was scrolled to. */
+[data-coding-app] > [data-coding-sidebar][data-collapsed]:has([data-soft-folded]) {
+	position: absolute;
+	inset-block: 0;
+	visibility: hidden;
+}
+
+@media (forced-colors: active) {
+	.count,
+	.dot {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+	}
+
+	.settings[aria-pressed="true"] {
+		outline: 1px solid Highlight;
+	}
+}

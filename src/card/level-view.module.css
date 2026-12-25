@@ -1,4 +1,4 @@
-/* The thinking level (level-view.tsx). The blue is the card's (`--soft-accent`, card-picker.module.css). */
+/* The thinking level (level-view.tsx). The blue is `--soft-accent` (shades.module.css). */
 
 .levelView {
 	padding: 0.875rem 1rem 0.75rem;
