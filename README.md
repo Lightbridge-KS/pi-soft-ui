@@ -1,6 +1,8 @@
 # Soft UI
 
-A Pi Roam plugin that makes the whole page softer: a lighter sidebar beside a darker page, round corners, hairlines, one card for the composer, one ring for the session's figures, and one button for the model and its thinking level. Ideas adapted from ChatGPT/Codex and OpenClaw app.
+> Make Pi Roam look more like ChatGPT/Codex.
+
+A Pi Roam plugin that makes the whole page softer: a lighter sidebar beside a darker page, round corners, hairlines, one card for the composer, one ring for the session's figures, and one button for the model and its thinking level.
 
 ![Pi Roam's coding app in the dark theme: a lighter sidebar, beside it the darker page with a round corner, soft tabs over a hairline, a conversation above the composer, and the files of the project at the right.](assets/overview.png)
 
