@@ -2,27 +2,18 @@
 // whose models it shows. A star keeps a model among the favorites.
 
 import { announce, SearchableDropdown } from "@earendil-works/elanor-react";
-import type { KindName, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { CompatibleKind, ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import {
-	ArrowBackIcon,
-	CheckIcon,
-	ErrorLine,
-	SearchIcon,
-	SettingsIcon,
-	useLinks,
-	useMessages,
-	useThings,
-} from "@earendil-works/pi-roam/v1/web";
-import { ProviderMark } from "@earendil-works/pi-roam/v1/web/providers";
-import { useNearestDefaults } from "@earendil-works/pi-roam/v1/web/sessions";
-import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { isFavorite } from "./favorites.ts";
-import { messages } from "./messages.ts";
-import { useModelList } from "./model-list.tsx";
-import { chosenIn, contextText, favoritesIn, type Group, type Listed } from "./models.ts";
+import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { ArrowBackIcon, ErrorLine, SearchIcon, SettingsIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { isFavorite } from "../favorites/favorites.ts";
+import type { FavoritesHold } from "../favorites/use-favorites.ts";
+import { messages } from "../messages.ts";
+import { favoritesIn, type Group, type Listed } from "../models/models.ts";
+import { useModelList } from "../models/use-model-list.ts";
+import { type Here, NOWHERE, useHere } from "./here.ts";
+import { ModelRow } from "./model-row.tsx";
 import styles from "./models-view.module.css";
-import type { FavoritesHold } from "./use-favorites.ts";
+import { FAVORITES, Mark, Rail } from "./rail.tsx";
 
 export type ModelsViewProps = {
 	readonly groups: readonly Group[];
@@ -40,52 +31,14 @@ export type ModelsViewProps = {
 	readonly onLeave: () => void;
 };
 
-/** What the place tells of its providers, beside their models. */
-type Here = {
-	/** Each provider's kind, whose logo stands for it; `undefined` while they load. */
-	readonly kinds: ReadonlyMap<string, KindName> | undefined;
-	/** The model new sessions start with there. */
-	readonly standard: Listed | undefined;
-	/** Opens a provider's settings; none for a provider the reader isn't let in on. */
-	readonly settingsOf: (provider: string) => (() => void) | undefined;
-};
-
-const NOWHERE: Here = { kinds: new Map(), standard: undefined, settingsOf: () => undefined };
-
 export function ModelsView(props: ModelsViewProps) {
 	return props.at === undefined ? <Models {...props} here={NOWHERE} /> : <ModelsAt {...props} at={props.at} />;
 }
 
-const PROVIDERS = { kind: ModelProvider } as const;
-
 /** The models with what `at` tells of them. */
 function ModelsAt({ at, ...props }: ModelsViewProps & { readonly at: WorkspaceId }) {
-	const { groups, onLeave } = props;
-	const links = useLinks();
-	const things = useThings(at, PROVIDERS);
-	const rows = things.kind === "ready" ? things.rows : undefined;
-	const nearest = useNearestDefaults(at);
-	const standard = nearest.kind === "ready" ? nearest.defaults?.model : undefined;
-	const here: Here = {
-		kinds: useMemo(
-			() => (things.kind === "loading" ? undefined : new Map(rows?.map((row) => [row.thing, row.kind]))),
-			[things.kind, rows],
-		),
-		standard: chosenIn(groups, standard ?? null),
-		settingsOf: (provider) => {
-			const row = rows?.find((each) => each.thing === provider);
-			if (row?.letIn !== true) return undefined;
-			return () => {
-				onLeave();
-				links.open({ kind: "thing", workspace: at, thing: row.thing }, { kind: "settings" });
-			};
-		},
-	};
-	return <Models {...props} at={at} here={here} />;
+	return <Models {...props} at={at} here={useHere(at, props.groups, props.onLeave)} />;
 }
-
-/** The rail's first entry, beside the providers' ids (a thing's id is never this). */
-const FAVORITES = "favorites";
 
 function Models({
 	groups,
@@ -210,7 +163,7 @@ function Models({
 									</SearchableDropdown.GroupLabel>
 								) : null}
 								{group.models.map((model) => (
-									<Row
+									<ModelRow
 										chosen={model === chosen}
 										favorite={isFavorite(favorites.all, idOf(model))}
 										key={model.key}
@@ -232,22 +185,12 @@ function Models({
 					</SearchableDropdown.List>
 				</div>
 			</SearchableDropdown.Root>
-			{/* biome-ignore lint/a11y/useSemanticElements: buttons beside a list, no form's fields. */}
-			<div aria-label={t("providers")} className={styles.rail} role="group">
-				<RailButton here={!searching && provider === undefined} label={t("favorites")} onGo={() => go(FAVORITES)}>
-					<Star on />
-				</RailButton>
-				{groups.map((group) => (
-					<RailButton
-						here={!searching && provider === group}
-						key={group.provider}
-						label={group.label}
-						onGo={() => go(group.provider)}
-					>
-						<Mark group={group} kinds={here.kinds} />
-					</RailButton>
-				))}
-			</div>
+			<Rail
+				at={searching ? undefined : (provider?.provider ?? FAVORITES)}
+				groups={groups}
+				kinds={here.kinds}
+				onGo={go}
+			/>
 		</div>
 	);
 }
@@ -270,121 +213,6 @@ function startOf(
 /** A listed model as the favorites name it. */
 function idOf({ provider, info }: Listed) {
 	return { provider, model: info.model };
-}
-
-/** An entry of the rail: whose models the list shows. */
-function RailButton(props: {
-	readonly here: boolean;
-	readonly label: string;
-	readonly onGo: () => void;
-	readonly children: ReactNode;
-}) {
-	return (
-		<button
-			aria-label={props.label}
-			aria-pressed={props.here}
-			data-soft-rail=""
-			onClick={props.onGo}
-			title={props.label}
-			type="button"
-		>
-			{props.children}
-		</button>
-	);
-}
-
-/**
- * A provider's logo; empty while its kind loads, its name's first letter where the reader isn't told the kind (as the
- * mark draws a compatible endpoint, which has no logo).
- */
-function Mark(props: {
-	readonly group: Pick<Group, "provider" | "label">;
-	readonly kinds: ReadonlyMap<string, KindName> | undefined;
-}) {
-	const { group, kinds } = props;
-	if (kinds === undefined) return <span className={styles.mark} />;
-	return (
-		<span className={styles.mark}>
-			<ProviderMark kind={kinds.get(group.provider) ?? CompatibleKind.name} name={group.label} />
-		</span>
-	);
-}
-
-/** A model: its name, whether it is the standard one, how much it reads, its check and its star. */
-function Row({
-	model,
-	mark,
-	chosen,
-	standard,
-	favorite,
-	onStar,
-}: {
-	readonly model: Listed;
-	readonly mark: ReactNode;
-	readonly chosen: boolean;
-	readonly standard: boolean;
-	readonly favorite: boolean;
-	readonly onStar: () => void;
-}) {
-	const { t } = useMessages(messages);
-	const { name, contextWindow } = model.info;
-	const context = contextText(contextWindow);
-	const said = [
-		name,
-		model.providerLabel,
-		t("context", context),
-		standard && t("standard"),
-		favorite && t("favorite"),
-	].filter(Boolean);
-	return (
-		<SearchableDropdown.Item
-			aria-label={said.join(", ")}
-			className={styles.row}
-			data-providers-model={model.info.model}
-			value={model}
-		>
-			{mark}
-			<span className={styles.name}>{name}</span>
-			{standard ? <span className={styles.badge}>{t("standard")}</span> : null}
-			<span className={styles.end}>
-				{context}
-				{chosen ? <CheckIcon /> : null}
-			</span>
-			{/* The pointer's way; the keys' is Alt+Enter in the search, where the focus stays. */}
-			<button
-				aria-hidden="true"
-				className={styles.star}
-				data-on={favorite ? "" : undefined}
-				data-soft-star=""
-				onClick={(event) => {
-					event.stopPropagation();
-					onStar();
-				}}
-				onMouseDown={keepRow}
-				onMouseUp={keepRow}
-				tabIndex={-1}
-				title={t(favorite ? "unstar" : "star")}
-				type="button"
-			>
-				<Star on={favorite} />
-			</button>
-		</SearchableDropdown.Item>
-	);
-}
-
-/** Keeps a press on a row's star from being the row's, and the focus in the search. */
-function keepRow(event: MouseEvent): void {
-	event.preventDefault();
-	event.stopPropagation();
-}
-
-/** A star, filled (`on`) or drawn by its edge. */
-function Star({ on }: { readonly on: boolean }) {
-	return (
-		<svg aria-hidden="true" className={on ? styles.filled : styles.edge} viewBox="0 0 24 24">
-			<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-		</svg>
-	);
 }
 
 /** Scrolls `list` to its chosen row, else to its top, and nothing around it (`scrollIntoView` scrolls the page too). */

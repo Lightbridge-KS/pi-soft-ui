@@ -5,8 +5,8 @@ import "./look.module.css";
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
 import { ModelPicker, type ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers";
-import { CardPicker } from "./card-picker.tsx";
-import { ListPicker } from "./list-picker.tsx";
+import { CardPicker } from "./card/card-picker.tsx";
+import { ListPicker } from "./list/list-picker.tsx";
 import { messages } from "./messages.ts";
 
 export default defineFacet((_host, self) => {

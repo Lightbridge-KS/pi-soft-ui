@@ -2,7 +2,7 @@
 // server declares it, the page reads and writes it (`use-favorites.ts`).
 
 import { arr, obj, type Static, str } from "@earendil-works/pi-roam/v1";
-import { softComposer } from "./plugin.ts";
+import { softComposer } from "../plugin.ts";
 
 /** One favorite: a provider's one model, by their ids. */
 const Favorite = obj({ provider: str({ min: 1, max: 200 }), model: str({ min: 1, max: 500 }) });

@@ -1,5 +1,5 @@
 /*
- * The card's models (models-view.tsx): the search over everything, the rail at its left and one entry's models, always as
+ * The card's models (models-view.tsx, rail.tsx, model-row.tsx, star.tsx): the search over everything, the rail at its left and one entry's models, always as
  * tall, so the card holds still while the person moves along the rail.
  */
 

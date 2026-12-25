@@ -7,11 +7,11 @@ import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/pi-roam/v1/ha
 import { CheckIcon, useMessages, usePopup, ValueRow } from "@earendil-works/pi-roam/v1/web";
 import type { ModelPickerProps } from "@earendil-works/pi-roam/v1/web/providers";
 import { type ReactNode, useImperativeHandle, useMemo } from "react";
-import { DEFAULT_LEVEL, reasons } from "./card-picker.tsx";
+import { messages } from "../messages.ts";
+import { DEFAULT_LEVEL, reasons } from "../models/levels.ts";
+import { chosenIn, type Group, groupsOf, type Listed } from "../models/models.ts";
+import { useModelList } from "../models/use-model-list.ts";
 import styles from "./list-picker.module.css";
-import { messages } from "./messages.ts";
-import { ModelRows, useModelList } from "./model-list.tsx";
-import { chosenIn, type Group, groupsOf, type Listed } from "./models.ts";
 
 export function ListPicker(props: ModelPickerProps) {
 	const { t } = useMessages(messages);
@@ -181,4 +181,19 @@ function PickLevel({
 			</Dropdown.Portal>
 		</Dropdown.Root>
 	);
+}
+
+/** The rows, under their providers' names. */
+function ModelRows({ groups }: { readonly groups: readonly Group[] }) {
+	return groups.map((group) => (
+		<SearchableDropdown.Group key={group.provider}>
+			<SearchableDropdown.GroupLabel>{group.label}</SearchableDropdown.GroupLabel>
+			{group.models.map((model) => (
+				<SearchableDropdown.Item data-providers-model={model.info.model} key={model.key} value={model}>
+					{model.info.name}
+					<SearchableDropdown.ItemIndicator />
+				</SearchableDropdown.Item>
+			))}
+		</SearchableDropdown.Group>
+	));
 }

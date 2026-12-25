@@ -1,7 +1,5 @@
-// The searched list of models (Elanor's searchable dropdown): its state, the card's and the plain lists', and the plain
-// lists' rows.
+// The state of a searched list of models (Elanor's searchable dropdown), the card's and the settings list's.
 
-import { SearchableDropdown } from "@earendil-works/elanor-react";
 import { useMemo, useState } from "react";
 import { type Group, type Listed, searched } from "./models.ts";
 
@@ -33,19 +31,4 @@ export function useModelList(
 		},
 	};
 	return { root, shown, query, setQuery };
-}
-
-/** The rows, under their providers' names. */
-export function ModelRows({ groups }: { readonly groups: readonly Group[] }) {
-	return groups.map((group) => (
-		<SearchableDropdown.Group key={group.provider}>
-			<SearchableDropdown.GroupLabel>{group.label}</SearchableDropdown.GroupLabel>
-			{group.models.map((model) => (
-				<SearchableDropdown.Item data-providers-model={model.info.model} key={model.key} value={model}>
-					{model.info.name}
-					<SearchableDropdown.ItemIndicator />
-				</SearchableDropdown.Item>
-			))}
-		</SearchableDropdown.Group>
-	));
 }

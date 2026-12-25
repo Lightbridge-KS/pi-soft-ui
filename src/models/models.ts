@@ -2,7 +2,7 @@
 
 import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
 import type { ModelInfo, ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import type { Favorite } from "./favorites.ts";
+import type { Favorite } from "../favorites/favorites.ts";
 
 /** A model as the list shows it; `key` names one provider's one model (two providers may offer the same one). */
 export type Listed = {
