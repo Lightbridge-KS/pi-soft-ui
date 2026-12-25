@@ -1,6 +1,6 @@
 # Soft UI
 
-A Pi Roam plugin that makes the page softer, starting with the composer: one rounded card, one ring for the session's figures, one button for the model and its thinking level.
+A Pi Roam plugin that makes the page softer, starting with the composer: one rounded card, one ring for the session's figures, one button for the model and its thinking level. Ideas adapted from ChatGPT/Codex and OpenClaw app. 
 
 ![A conversation with rounded bubbles above the composer. The ring beside the model button opens a card with the context, the cache hit rate, the cost and the session's folder.](assets/session-ring.png)
 
