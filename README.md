@@ -52,6 +52,8 @@ The look is written against attributes and class names of Pi Roam's own markup (
 
 ## Work on it
 
+[![CI](https://github.com/Lightbridge-KS/pi-soft-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/Lightbridge-KS/pi-soft-ui/actions/workflows/ci.yml)
+
 The checks need Node 26.15.1 or newer. In the repository's folder:
 
 ```sh
@@ -77,6 +79,23 @@ After an edit, press Apply on the Plugins page. After a change to `package.json`
 | `models/` | grouping and searching the models, the thinking levels, the state of a searched list |
 | `favorites/` | the favorites: the stored preference and its use on the page |
 | `plugin.ts`, `messages.ts` | the plugin's name and the texts people read |
+
+## Release it
+
+The version in `plugin.json` counts; `package.json` and `package-lock.json` carry the same. GitHub runs the checks on every pull request and on `main`, and drafts a release from a tag:
+
+1. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [<version>] - <year-month-day>`. `node scripts/release-notes.ts v<version>` prints the notes, or says what does not agree yet.
+2. Commit, push, and wait for the checks on `main`.
+3. Tag that commit and push the tag:
+
+   ```sh
+   git tag -a v<version> -m "Soft UI <version>"
+   git push origin v<version>
+   ```
+
+4. Read the draft on the [releases page](https://github.com/Lightbridge-KS/pi-soft-ui/releases) and publish it.
+
+To rehearse, start the **Release** workflow by hand on `main`: it runs the checks and shows the coming notes in its summary, and makes no release.
 
 ## License
 

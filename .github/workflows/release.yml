@@ -1,0 +1,48 @@
+# A pushed tag `v1.2.3` drafts that version's GitHub release; a person publishes it. Started by hand it is a rehearsal:
+# on a branch it shows the notes and makes nothing, on a tag it drafts again.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^26.15.1
+      - name: Check the version and read its notes
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          node scripts/release-notes.ts ${TAG:+"$TAG"} > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Draft the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+          case "$state" in
+            none) gh release create "$TAG" --draft --verify-tag --title "Soft UI $TAG" --notes-file "$RUNNER_TEMP/notes.md" ;;
+            true) gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md" ;;
+            *) echo "::error::$TAG is published already: raise the version for a new release."; exit 1 ;;
+          esac
