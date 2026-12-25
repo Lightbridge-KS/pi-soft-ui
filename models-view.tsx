@@ -199,7 +199,7 @@ function Models({
 					)}
 					<ErrorLine text={favorites.error} />
 					<SearchableDropdown.Empty className={styles.empty}>
-						{searching ? t("noneFound") : t("noFavorites")}
+						{t(searching ? "noneFound" : favorites.all.length > 0 ? "noFavoritesHere" : "noFavorites")}
 					</SearchableDropdown.Empty>
 					<SearchableDropdown.List aria-label={t("models")} className={styles.list} ref={list}>
 						{shown.map((group) => (
@@ -328,7 +328,14 @@ function Row({
 }) {
 	const { t } = useMessages(messages);
 	const { name, contextWindow } = model.info;
-	const said = [name, model.providerLabel, standard && t("standard"), favorite && t("favorite")].filter(Boolean);
+	const context = contextText(contextWindow);
+	const said = [
+		name,
+		model.providerLabel,
+		t("context", context),
+		standard && t("standard"),
+		favorite && t("favorite"),
+	].filter(Boolean);
 	return (
 		<SearchableDropdown.Item
 			aria-label={said.join(", ")}
@@ -340,7 +347,7 @@ function Row({
 			<span className={styles.name}>{name}</span>
 			{standard ? <span className={styles.badge}>{t("standard")}</span> : null}
 			<span className={styles.end}>
-				{contextText(contextWindow)}
+				{context}
 				{chosen ? <CheckIcon /> : null}
 			</span>
 			{/* The pointer's way; the keys' is Alt+Enter in the search, where the focus stays. */}

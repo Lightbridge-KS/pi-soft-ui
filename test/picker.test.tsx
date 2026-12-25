@@ -102,9 +102,12 @@ it("keeps a starred model as a favorite, and opens the models there", async () =
 	const entry = async (name: string) =>
 		(await page.screen.findByRole("button", { name })).getAttribute("aria-pressed");
 	assert.equal(await entry("OpenAI"), "true", "no favorite yet: the chosen model's provider");
+	// A favorite is stored, but its provider is gone.
+	await page.user.click(page.screen.getByRole("button", { name: "Favorites" }));
+	await page.screen.findByText("None of your favorites is available here.");
 	const search = await page.screen.findByRole("combobox", { name: "Search models" });
 	await page.user.type(search, "gpt openai{Alt>}{Enter}{/Alt}");
-	await page.screen.findByRole("option", { name: "GPT-6.2 Sol, OpenAI, favorite" });
+	await page.screen.findByRole("option", { name: "GPT-6.2 Sol, OpenAI, 200k context, favorite" });
 	assert.deepEqual(picks, [], "a star picks nothing");
 	await page.user.type(search, "{Escape}");
 	await page.user.click(await page.screen.findByRole("button", { name: "GPT-6.2 Sol · OpenAI" }));
@@ -121,7 +124,7 @@ it("picks nothing with Enter right after a move along the rail", async () => {
 	await page.user.type(await page.screen.findByRole("combobox", { name: "Search models" }), "{ArrowDown}{ArrowDown}");
 	await waitFor(() => assert.ok(document.querySelector("[role=option][data-highlighted]") !== null));
 	await page.user.click(page.screen.getByRole("button", { name: "Radius" }));
-	await page.screen.findByRole("option", { name: "Kimi K3, Radius" });
+	await page.screen.findByRole("option", { name: "Kimi K3, Radius, 200k context" });
 	assert.ok(document.querySelector("[role=option][data-highlighted]") === null, "no row is on yet");
 	await page.user.keyboard("{Enter}");
 	await page.user.keyboard("{Alt>}{Enter}{/Alt}");
@@ -135,7 +138,7 @@ it("opens at the provider of a model that is offered no longer", async () => {
 	await page.user.click(await page.screen.findByRole("button", { name: /^Model:/ }));
 	await page.user.click(await page.screen.findByRole("button", { name: "retired" }));
 	assert.equal((await page.screen.findByRole("button", { name: "OpenAI" })).getAttribute("aria-pressed"), "true");
-	await page.screen.findByRole("option", { name: "Tiny Plain, OpenAI" });
+	await page.screen.findByRole("option", { name: "Tiny Plain, OpenAI, 200k context" });
 });
 
 it("adds and takes away favorites, and lists those offered in their order", () => {

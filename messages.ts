@@ -24,6 +24,8 @@ export const messages = softComposer.messages({
 		starred: (model: string) => `${model} added to favorites`,
 		unstarred: (model: string) => `${model} removed from favorites`,
 		noFavorites: "No favorites yet. Press the star beside a model to keep it here.",
+		noFavoritesHere: "None of your favorites is available here.",
+		context: (size: string) => `${size} context`,
 		noModel: "No model",
 		noneFound: "No models found",
 		noModelsHere: "No models here yet.",
