@@ -1,0 +1,52 @@
+/*
+ * The shades the look is drawn in: a sidebar and a page of two shades, what opens over them raised, and hairlines. The
+ * other modules read them from here.
+ */
+
+:root {
+	--soft-page: oklch(100% 0 0);
+	--soft-side: oklch(97% 0 0);
+	--soft-raised: color-mix(in oklab, var(--soft-page) 65%, var(--semantic-color-background-fill-secondary));
+	--soft-dim: rgb(0 0 0 / 0.16);
+	--soft-line: color-mix(in oklab, var(--semantic-color-border-secondary) 48%, transparent);
+	--soft-hair: 1px;
+}
+
+/* Dark, as the design tokens choose it: by the device, or by the person's own choice of theme. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) {
+		--soft-page: oklch(17.76% 0 0);
+		--soft-side: oklch(24.34% 0 0);
+		--soft-raised: color-mix(in oklab, var(--soft-page) 38%, var(--semantic-color-background-fill-secondary));
+		--soft-dim: rgb(0 0 0 / 0.34);
+	}
+}
+
+:root[data-color-scheme="dark"] {
+	--soft-page: oklch(17.76% 0 0);
+	--soft-side: oklch(24.34% 0 0);
+	--soft-raised: color-mix(in oklab, var(--soft-page) 38%, var(--semantic-color-background-fill-secondary));
+	--soft-dim: rgb(0 0 0 / 0.34);
+}
+
+/* Half a pixel where the screen can draw it. */
+@media (min-resolution: 2dppx) {
+	:root {
+		--soft-hair: 0.5px;
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--soft-line: var(--semantic-color-border-primary);
+		--soft-hair: 1px;
+	}
+}
+
+/*
+ * Pi's own token for the page, so that everything drawn in the page's colour follows. A plain colour, not a
+ * `light-dark()`: terminals read it. Its weight wins over the tokens' own dark rules.
+ */
+:root:root:root {
+	--semantic-color-background-canvas: var(--soft-page);
+}

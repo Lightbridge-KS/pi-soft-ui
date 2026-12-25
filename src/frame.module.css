@@ -1,0 +1,148 @@
+/*
+ * The coding app's frame: the sidebar, the page beside it, the lines between them, and the tabs. On Pi Roam's own
+ * markup, as `look.module.css`. Pi's rules here are in no layer: a selector must outweigh them, whichever loads last.
+ * Forced colours keep Pi's own lines and tabs: they tell there what the fills tell here.
+ */
+
+@media not (forced-colors: active) {
+	/* The rows (and the small buttons) take their corners from this token. The first is the desktop's, the second a phone's. */
+	:is([data-coding-sidebar], [data-coding-rail]) {
+		--semantic-dimension-radius-small: 0.75rem;
+	}
+
+	/* No line over the foot: a list longer than the sidebar fades out above it. */
+	[data-coding-sidebar] [data-coding-rail-foot] {
+		border-color: transparent;
+	}
+
+	[data-coding-sidebar] [data-coding-rail-scroll][data-overflow-y-end] {
+		mask-image: linear-gradient(to bottom, black calc(100% - 2rem), transparent);
+	}
+
+	/* Unfolded, the sidebar has its own shade, and the page beside it a round corner at its top and bottom. */
+	[data-coding-app]:has(> [data-coding-sidebar]:not([data-collapsed])) {
+		background: var(--soft-side);
+	}
+
+	[data-coding-app] > [data-coding-sidebar]:not([data-collapsed]) {
+		--semantic-color-background-canvas: var(--soft-side);
+
+		border-inline-end-color: transparent;
+		background: var(--soft-side);
+	}
+
+	[data-coding-app] > [data-coding-sidebar]:not([data-collapsed]) ~ main {
+		overflow: clip;
+		border-start-start-radius: 0.875rem;
+		border-end-start-radius: 0.875rem;
+		background: var(--soft-page);
+		box-shadow: 0 0 0 var(--soft-hair) var(--soft-line);
+	}
+
+	/* Folded, it is part of the page: in an app's window the window's buttons reach past it. Pi's lines there turn faint. */
+	[data-coding-app] > [data-coding-sidebar][data-collapsed] {
+		--semantic-color-background-surface: var(--soft-page);
+		--semantic-color-border-secondary: var(--soft-line);
+		--semantic-dimension-border-width-default: var(--soft-hair);
+
+		border-inline-end-width: var(--soft-hair);
+	}
+
+	/* The line under the top bar, where a screen has one (Home, Settings, the inbox), and the one between two lists there. */
+	header[data-title-bar]:not([data-top-bar="row"]) {
+		border-block-end-width: var(--soft-hair);
+		border-block-end-color: var(--soft-line);
+	}
+
+	[data-coding-app] > main [class*="_coding_titleRow"] {
+		--semantic-color-border-secondary: var(--soft-line);
+		--semantic-dimension-border-width-default: var(--soft-hair);
+	}
+
+	[data-coding-app] > main [data-coding-split] > :last-child {
+		border-inline-start-width: var(--soft-hair);
+		border-inline-start-color: var(--soft-line);
+	}
+
+	/* The page's edge is the line beside the sidebar; the grip on it shows while in use. */
+	[data-coding-app]
+		> [data-coding-sidebar]:not([data-collapsed])
+		~ [data-coding-splitter]:not(:hover, :active, :focus-visible) {
+		background: transparent;
+	}
+
+	/* Between two halves. The divider keeps its room, the line in it is thinner. */
+	[data-pane-divider][data-direction]:not(:hover, :active, :focus-visible) {
+		background: linear-gradient(var(--soft-line), var(--soft-line)) center / var(--soft-hair) 100% no-repeat;
+	}
+
+	[data-pane-divider][data-direction="column"]:not(:hover, :active, :focus-visible) {
+		background-size: 100% var(--soft-hair);
+	}
+
+	/*
+	 * The tabs: soft fills on the page itself, over a hairline. The strip's attribute stands twice: Pi's rule for the tab
+	 * in use weighs two, and the load order must not decide between them.
+	 */
+	[data-pane-tabs][data-pane-tabs] {
+		--tab-line: var(--soft-hair);
+		--tab-edge: var(--soft-line);
+
+		background: transparent;
+	}
+
+	[data-pane-tabs][data-pane-tabs] [role="tablist"] {
+		gap: 0.25rem;
+		padding-inline-start: 0.5rem;
+	}
+
+	/* A tab's fill lies behind its text, inset from the strip. */
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab] {
+		isolation: isolate;
+		background: transparent;
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab]::before {
+		inset: 0.25rem 0;
+		z-index: -1;
+		border: 0;
+		border-radius: 0.625rem;
+	}
+
+	@media (hover: hover) {
+		[data-pane-tabs][data-pane-tabs] [data-pane-tab]:hover::before {
+			background: color-mix(in oklab, var(--semantic-color-background-fill-ghost-neutral-hover) 60%, transparent);
+		}
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab][data-active]::before {
+		background: color-mix(in oklab, var(--semantic-color-background-fill-ghost-neutral-active) 38%, transparent);
+	}
+
+	/* The half that has the keyboard: its tab is the stronger one. */
+	[data-pane-tabs][data-pane-tabs][data-focused] [data-pane-tab][data-active]::before {
+		background: color-mix(in oklab, var(--semantic-color-background-fill-ghost-neutral-active) 80%, transparent);
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab]:has(> [role="tab"]:focus-visible) {
+		outline: none;
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab]:has(> [role="tab"]:focus-visible)::before {
+		outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+		outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab] > [role="tab"] {
+		padding-inline-start: 0.75rem;
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-pane-tab] > [role="tab"]:last-child {
+		padding-inline-end: 0.75rem;
+	}
+
+	[data-pane-tabs][data-pane-tabs] [data-icon-button],
+	[data-pane-tabs][data-pane-tabs] [data-icon-button]::before {
+		border-radius: var(--semantic-dimension-radius-full);
+	}
+}

@@ -1,14 +1,29 @@
 # Soft UI
 
-A Pi Roam plugin that makes the page softer, starting with the composer: one rounded card, one ring for the session's figures, one button for the model and its thinking level. Ideas adapted from ChatGPT/Codex and OpenClaw app. 
+A Pi Roam plugin that makes the whole page softer: a lighter sidebar beside a darker page, round corners, hairlines, one card for the composer, one ring for the session's figures, and one button for the model and its thinking level. Ideas adapted from ChatGPT/Codex and OpenClaw app.
 
-![A conversation with rounded bubbles above the composer. The ring beside the model button opens a card with the context, the cache hit rate, the cost and the session's folder.](assets/session-ring.png)
+![Pi Roam's coding app in the dark theme: a lighter sidebar, beside it the darker page with a round corner, soft tabs over a hairline, a conversation above the composer, and the files of the project at the right.](assets/overview.png)
+
+| The session's figures | The command menu | A dialog |
+| --- | --- | --- |
+| ![The ring beside the model button opens a card with the context, the cache hit rate, the cost and the session's folder.](assets/session-ring.png) | ![The command menu: a round panel with a pill-shaped search over nine commands.](assets/command-menu.png) | ![The dialog for a new project: its settings in one round group, a round Make button below.](assets/new-project.png) |
 
 | Thinking level | Favorites | One provider's models |
 | --- | --- | --- |
 | ![The card above the model button, with the thinking level on a slider.](assets/thinking-slider.png) | ![The model list at the favorites: a search on top, a rail with a star and the providers' logos at the left, three starred models at the right.](assets/models-favorites.png) | ![The model list at Anthropic: its models with their context windows, the current one checked, the default one marked.](assets/models-provider.png) |
 
 ## What it changes
+
+Around the page:
+
+- **The shades**: the sidebar is a little lighter than built in, the page a little darker, with a round corner beside the sidebar. In the light theme the page is white and the sidebar light grey. The page's shade applies to every screen of Pi Roam.
+- **The lines**: those beside the sidebar, below the tabs, between the halves of a split view and below the top bar are fainter, and half a pixel thin where the screen can draw that.
+- **The tabs**: soft fills on the page itself. In a split view the half you type in has the stronger one.
+- **The sidebar**: round rows, and a long list fades out above the buttons at its foot. Folded, it is part of the page.
+- **The command menu**: a round panel with a pill for its search, its rows closer together. The pickers for a project or a folder are pages of it.
+- **Menus, lists of choices and dialogs**: round corners, in a shade set off from the page. In a dialog, a list of settings is one round group.
+
+At the composer:
 
 - **The card**: rounded corners, a fainter edge, round buttons, a solid Send. The model moves inside, beside Send.
 - **The ring**: in a session, one ring shows how full the context is, in place of the row of figures. From 80% it changes colour and says the share. It opens a card with the context, the cache hit rate and the cost, each opening its detail, and the folder the session works in.
@@ -18,6 +33,8 @@ A Pi Roam plugin that makes the page softer, starting with the composer: one rou
 - **Favorites**: press the star on a row, or Alt+Enter in the search for the highlighted model. They are saved per person on the Pi, so they are the same in every browser. The list opens at the favorites when the current model is one of them.
 - **Round corners**: the cards and suggestions that open from the composer, the notices above it, the message bubbles, the button to the newest message, and every tooltip in Pi Roam.
 - **Settings and set-up screens**: the model rows work and look as the built-in ones.
+
+On a phone the menus and dialogs stay the sheets they are. With forced colours, the page around the composer keeps its built-in lines, tabs, menus and dialogs.
 
 When another plugin adds a button beside Send, the ring and the model stay below the card.
 
@@ -31,7 +48,7 @@ pi-roam plugin install <folder of the clone>
 
 Pi loads the plugin from that folder, so keep it there.
 
-The look is written against attributes of Pi Roam's own markup (`data-composer-field` and others). If an update changes them, that part goes back to the built-in look. Turn the plugin off on the Plugins page to undo all of it.
+The look is written against attributes and class names of Pi Roam's own markup (`data-composer-field` and others). If an update changes them, that part goes back to the built-in look. `npm test` tells which ones are gone from the Pi Roam that `package.json` names: raise `@earendil-works/pi-roam` there first. Turn the plugin off on the Plugins page to undo all of it.
 
 ## Work on it
 
@@ -49,6 +66,9 @@ After an edit, press Apply on the Plugins page. After a change to `package.json`
 | In `src/` | What |
 | --- | --- |
 | `web.tsx`, `server.ts` | where Pi starts the plugin: on the page and on the server |
+| `shades.module.css` | the colours of the page, the sidebar and what opens over them, and the hairlines: change them here |
+| `frame.module.css` | the sidebar, the page's corner, the lines and the tabs |
+| `popups.module.css` | menus, lists of choices, the command menu and dialogs |
 | `look.module.css` | the look of every composer: the card, its buttons, the start screen's tray |
 | `round.module.css` | round corners on what opens from the composer and stands around it |
 | `session/` | the ring and its card, in place of a session composer's row of figures |

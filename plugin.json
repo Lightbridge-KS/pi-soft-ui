@@ -3,6 +3,6 @@
 	"name": "kittipos.soft-ui",
 	"version": "0.1.0",
 	"title": "Soft UI",
-	"description": "A softer look for Pi Roam: a rounded composer with one ring for the session's figures, one model button with a thinking slider and favorites, and round corners on messages and tooltips.",
+	"description": "A softer look for Pi Roam: a lighter sidebar beside a darker page, soft tabs, round menus and dialogs, and a rounded composer with one ring for the session's figures and one model button with a thinking slider and favorites.",
 	"requires": ["pi.preferences", "pi.providers", "pi.sessions"]
 }

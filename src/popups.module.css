@@ -1,0 +1,146 @@
+/*
+ * What opens over the page: menus, lists of choices, the command menu, dialogs. Raised from the page's shade, with
+ * round corners. Elanor's parts are known by their class's name; its rules sit in a cascade layer, so these win. On a
+ * phone these are sheets from the bottom, which keep their look. Forced colours keep Pi's too: they drop the fills that
+ * stand here in place of its lines.
+ */
+
+@media not (forced-colors: active) {
+	/* Pi's tokens for the page and its surfaces too, so that what a popup draws in their colour is raised with it. */
+	:is(
+			[class*="modal-module_popup"],
+			[class*="search-dialog-module_popup"],
+			[class*="popover-module_popup"],
+			[class*="menu-module_popup"],
+			[class*="dropdown-module_popup"]
+		) {
+		--semantic-color-background-canvas: var(--soft-raised);
+		--semantic-color-background-surface: var(--soft-raised);
+
+		border-color: var(--semantic-color-border-edge);
+		background: var(--soft-raised);
+	}
+
+	:is([class*="modal-module_backdrop"], [class*="search-dialog-module_backdrop"]):not([data-variant="blur"]) {
+		background: var(--soft-dim);
+	}
+
+	/* Menus and lists of choices. */
+	:is([class*="menu-module_popup"], [class*="dropdown-module_popup"]) {
+		border-radius: 1rem;
+	}
+
+	[class*="menu-module_popup"] {
+		padding: 0.375rem;
+	}
+
+	[class*="menu-module_item"] {
+		padding: 0.375rem 0.5rem;
+		border-radius: 0.625rem;
+	}
+
+	[class*="dropdown-list-module_item"] {
+		border-radius: 0.75rem;
+	}
+
+	[class*="popover-module_popup"] {
+		border-radius: 1.25rem;
+	}
+
+	/* The command menu, and every picker that is a page of it: a search as in the models' card, over rows closer together. */
+	[class*="search-dialog-module_popup"][data-command-menu] {
+		overflow: hidden;
+		border-radius: 1.5rem;
+	}
+
+	[class*="search-dialog-module_popup"][data-command-menu] > form {
+		margin: 0.625rem 0.625rem 0.25rem;
+		padding: 0.5rem 0.625rem 0.5rem 1rem;
+		border: 0;
+		border-radius: 1.25rem;
+		background: var(--semantic-color-background-fill-secondary);
+	}
+
+	[class*="search-dialog-module_popup"][data-command-menu] :is([data-icon-button], form [class*="chip-module_root"]) {
+		border-radius: var(--semantic-dimension-radius-full);
+	}
+
+	[class*="search-dialog-module_popup"][data-command-menu] [role="listbox"] {
+		padding: 0.25rem 0.625rem 0.625rem;
+	}
+
+	/* Rows stand in a group or right in the list, some in a line of their own: all as close. A group keeps its distance. */
+	[class*="search-dialog-module_popup"][data-command-menu] :is([role="listbox"], [data-command-group]) {
+		gap: 0.125rem;
+	}
+
+	[class*="search-dialog-module_popup"][data-command-menu]
+		:is([role="listbox"] > * + [data-command-group], [data-command-group] + *) {
+		margin-block-start: 0.375rem;
+	}
+
+	[class*="search-dialog-module_popup"][data-command-menu] :is([data-command-row], [data-search-hit]) {
+		border-radius: 0.75rem;
+	}
+
+	[class*="search-dialog-module_popup"][data-command-menu] [data-command-row] {
+		min-block-size: 2.5rem;
+		padding-block: 0.5rem;
+	}
+
+	/* Dialogs. */
+	[class*="modal-module_popup"] {
+		border-radius: 1.75rem;
+	}
+
+	[class*="modal-module_popup"] :is([data-sheet-close], [data-me-close]) {
+		border-radius: var(--semantic-dimension-radius-full);
+	}
+
+	/* The person's own window: its list of sections as the sidebar's rows. */
+	[data-me="modal"] nav {
+		--semantic-dimension-radius-small: 0.75rem;
+	}
+
+	/* Not in that window (`data-me`), whose sections look as the settings pages do. */
+	[class*="modal-module_popup"]:not([data-me])
+		button:is([data-hierarchy="primary"], [data-hierarchy="secondary"]):not([data-icon-button]) {
+		padding-inline: 1rem;
+		border-radius: var(--semantic-dimension-radius-full);
+	}
+
+	/* A list of rows is one round group: a `ul`, as the box people with access scroll in has a class of the same end. */
+	[class*="modal-module_popup"]:not([data-me]) ul[class*="_rows_list"] {
+		overflow: clip;
+		border: 0;
+		border-radius: 1rem;
+		background: color-mix(in oklab, var(--semantic-color-background-fill-secondary) 55%, transparent);
+	}
+
+	[class*="modal-module_popup"]:not([data-me]) ul[class*="_rows_list"] + ul[class*="_rows_list"] {
+		margin-block-start: 0.75rem;
+	}
+
+	[class*="modal-module_popup"]:not([data-me]) li[class*="_rows_item"] {
+		border-color: color-mix(in oklab, var(--semantic-color-border-edge) 60%, transparent);
+	}
+
+	[class*="modal-module_popup"]:not([data-me]) li[class*="_rows_item"] [class*="_rows_row"] {
+		padding-inline: calc(0.875rem + var(--row-depth, 0) * var(--semantic-dimension-space-padding-large)) 0.875rem;
+		border-radius: 0;
+	}
+
+	[class*="modal-module_popup"]:not([data-me]) [class*="_rows_heading"] {
+		padding-inline: 0.875rem;
+	}
+
+	/* The step that makes a thing: no line over Make, its button with air above. */
+	[data-sheet-frame="modal"] [data-things-make-step] > [data-form-state] {
+		border: 0;
+		padding-block-start: 1rem;
+	}
+
+	[data-sheet-frame="modal"] [data-things-make-step] [class*="_make_step_kindIcon"] {
+		border-radius: 0.5rem;
+	}
+}

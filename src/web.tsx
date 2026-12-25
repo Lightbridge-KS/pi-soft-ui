@@ -1,6 +1,9 @@
-// The page's side: the look (`look.module.css`, `round.module.css`: rules on Pi Roam's own markup), and in place of the
-// built-in ones the model picker, wherever a model is chosen, and the row of a session's composer.
+// The page's side: the look (the `*.module.css` here: rules on Pi Roam's own markup), and in place of the built-in ones
+// the model picker, wherever a model is chosen, and the row of a session's composer.
 
+import "./shades.module.css";
+import "./frame.module.css";
+import "./popups.module.css";
 import "./look.module.css";
 import "./round.module.css";
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";

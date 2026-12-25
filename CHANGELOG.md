@@ -8,6 +8,12 @@
 - A back arrow from the models to the slider.
 - A ring for the context in a session's composer, in place of the row of figures. Its card has the figures and the session's folder.
 
+- Two shades: a lighter sidebar beside a darker page, which has a round corner there. In the light theme, light grey beside white.
+- Soft tabs in place of square ones, over hairlines, which also stand beside the sidebar and between the halves of a split view.
+- Round rows in the sidebar, and a list that fades out above its foot.
+- A rounder command menu with its rows closer together, and rounder menus, lists of choices and dialogs.
+- A test that tells which parts of Pi Roam's markup the look selects are gone.
+
 ### Changed
 
 - The plugin is now Soft UI, `kittipos.soft-ui`. It was Soft composer, `kittipos.soft-composer`: remove that one, and star your favorite models again.
